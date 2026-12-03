@@ -216,7 +216,7 @@
             background: var(--bg-navbar);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
-            padding: 14px 0;
+            padding: 10px 0;  /* reducido para que el logo más grande no agrande la navbar */
             box-shadow: var(--shadow-navbar);
             transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
@@ -236,7 +236,7 @@
             flex-wrap: wrap;
         }
 
-        /* ===== LOGO PNG TRANSPARENTE ADAPTATIVO ===== */
+        /* ===== LOGO PNG TRANSPARENTE ADAPTATIVO (AMPLIADO) ===== */
         .logo {
             display: flex;
             align-items: center;
@@ -246,7 +246,7 @@
             letter-spacing: -0.5px;
             text-decoration: none;
             flex-shrink: 0;
-            padding: 4px 6px;
+            padding: 4px 8px;
             border-radius: 14px;
             transition: background 0.3s ease, box-shadow 0.3s ease;
         }
@@ -266,9 +266,9 @@
         }
 
         .logo-img {
-            height: 44px;
+            height: 62px;          /* ampliado: antes 44px */
             width: auto;
-            max-width: 220px;
+            max-width: 280px;      /* ampliado: antes 220px */
             display: block;
             object-fit: contain;
             border-radius: 6px;
@@ -400,7 +400,7 @@
 
         /* ===== HERO ===== */
         .hero {
-            padding: 140px 0 60px;
+            padding: 160px 0 60px; /* ajustado por navbar más compacta */
             background:
                 radial-gradient(ellipse at 20% 30%, var(--accent-soft) 0%, transparent 60%),
                 radial-gradient(ellipse at 80% 70%, rgba(124, 77, 255, 0.06) 0%, transparent 50%),
@@ -1508,14 +1508,14 @@
             .section-title { font-size: 2rem; }
             .protocol-block { grid-template-columns: 1fr; }
             .compliance-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-            .logo-img { height: 38px; max-width: 190px; }
+            .logo-img { height: 52px; max-width: 240px; } /* ampliado */
         }
 
         @media (max-width: 768px) {
             .navbar .container { flex-direction: column; gap: 12px; }
             .navbar-right { width: 100%; justify-content: center; }
             .nav-links { flex-wrap: wrap; justify-content: center; gap: 14px 18px; font-size: 0.85rem; }
-            .hero { padding: 170px 0 50px; }
+            .hero { padding: 190px 0 50px; }
             .hero h1 { font-size: 2rem; }
             .hero-badges { gap: 10px 14px; }
             dotlottie-wc { width: 250px; height: 250px; }
@@ -1525,7 +1525,7 @@
             .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
             .payment-methods-grid { grid-template-columns: 1fr 1fr; }
             .compliance-grid { grid-template-columns: 1fr; }
-            .logo-img { height: 32px; max-width: 160px; }
+            .logo-img { height: 46px; max-width: 210px; } /* ampliado */
         }
 
         @media (max-width: 480px) {
@@ -1538,7 +1538,7 @@
             .pricing-table th, .pricing-table td { padding: 12px 14px; }
             .payment-methods-grid { grid-template-columns: 1fr; }
             .modal-content { padding: 28px 20px; }
-            .logo-img { height: 28px; max-width: 130px; }
+            .logo-img { height: 40px; max-width: 180px; } /* ampliado */
         }
     </style>
 </head>
@@ -1557,7 +1557,7 @@
                 <a href="#" class="logo" aria-label="CW Tech — Soporte TI e Informática">
                     <span class="logo-img-wrap">
                         <img
-                            src="TU_IMAGEN_AQUI"
+                            src="img/cwtech.png"
                             alt="CW Tech — Soporte TI e Informática"
                             class="logo-img"
                         />
@@ -2506,4 +2506,4 @@
         })();
     </script>
 </body>
-</html> 
+</html>
