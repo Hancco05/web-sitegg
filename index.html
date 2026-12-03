@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>CW TECH — Soporte TI</title>
+    <title>CW Tech — Soporte TI</title>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%2342a5f5' d='M416 128H96c-17.7 0-32 14.3-32 32v192c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V160c0-17.7-14.3-32-32-32zm-96 192H192V192h128v128zm80-32h-32v-32h32v32zm0-64h-32v-32h32v32zm-288 64h-32v-32h32v32zm0-64h-32v-32h32v32zm288-128h-32V64h32v32zm-64 0h-32V64h32v32zm-64 0h-32V64h32v32zm-64 0h-32V64h32v32zm-64 0h-32V64h32v32zm288 352h-32v-32h32v32zm-64 0h-32v-32h32v32zm-64 0h-32v-32h32v32zm-64 0h-32v-32h32v32zm-64 0h-32v-32h32v32z'/%3E%3C/svg%3E" />
 
@@ -16,7 +16,83 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
 
     <style>
-        :root { color-scheme: dark; }
+        /* ============================================================
+           VARIABLES DE TEMA (DARK por defecto / LIGHT)
+           ============================================================ */
+        :root,
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #000000;
+            --bg-alt: #080c16;
+            --bg-card: rgba(255, 255, 255, 0.02);
+            --bg-card-hover: rgba(255, 255, 255, 0.05);
+            --bg-navbar: rgba(0, 0, 0, 0.92);
+            --bg-modal: #0a0e17;
+            --bg-input: rgba(255, 255, 255, 0.04);
+            --bg-chat: #080c16;
+
+            --text: #e0e8f0;
+            --text-soft: #8aa0c0;
+            --text-muted: #6a809a;
+            --text-strong: #f0f4ff;
+
+            --border: rgba(66, 165, 245, 0.10);
+            --border-soft: rgba(66, 165, 245, 0.06);
+            --border-hover: rgba(66, 165, 245, 0.25);
+
+            --accent: #42a5f5;
+            --accent-2: #aa80ff;
+            --accent-3: #7c4dff;
+            --accent-soft: rgba(66, 165, 245, 0.08);
+            --accent-glow: rgba(66, 165, 245, 0.5);
+
+            --shadow-card: 0 0 60px rgba(66, 165, 245, 0.05);
+            --shadow-navbar: 0 0 40px rgba(66, 165, 245, 0.05);
+            --shadow-modal: 0 20px 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(66, 165, 245, 0.03);
+
+            --canvas-bit: rgba(66, 165, 245, 0.10);
+            --canvas-node: rgba(66, 165, 245, 0.7);
+            --canvas-line: rgba(124, 77, 255, 0.25);
+            --canvas-mouse: rgba(66, 165, 245, 0.5);
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+            --bg: #f4f7fb;
+            --bg-alt: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --bg-card-hover: rgba(0, 0, 0, 0.04);
+            --bg-navbar: rgba(255, 255, 255, 0.92);
+            --bg-modal: #ffffff;
+            --bg-input: rgba(0, 0, 0, 0.03);
+            --bg-chat: #ffffff;
+
+            --text: #0f1b2d;
+            --text-soft: #4a5a70;
+            --text-muted: #6a809a;
+            --text-strong: #000000;
+
+            --border: rgba(66, 165, 245, 0.20);
+            --border-soft: rgba(0, 0, 0, 0.08);
+            --border-hover: rgba(66, 165, 245, 0.45);
+
+            --accent: #1976d2;
+            --accent-2: #7c4dff;
+            --accent-3: #5e35b1;
+            --accent-soft: rgba(25, 118, 210, 0.10);
+            --accent-glow: rgba(25, 118, 210, 0.35);
+
+            --shadow-card: 0 6px 30px rgba(0, 0, 0, 0.06);
+            --shadow-navbar: 0 2px 20px rgba(0, 0, 0, 0.06);
+            --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+            --canvas-bit: rgba(25, 118, 210, 0.10);
+            --canvas-node: rgba(25, 118, 210, 0.55);
+            --canvas-line: rgba(124, 77, 255, 0.20);
+            --canvas-mouse: rgba(25, 118, 210, 0.35);
+        }
+
+        html { transition: background-color 0.4s ease, color 0.4s ease; }
 
         * {
             margin: 0;
@@ -26,11 +102,12 @@
 
         body {
             font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-            background: #000000;
-            color: #e0e8f0;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
             scroll-behavior: smooth;
             overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         a {
@@ -52,6 +129,7 @@
             height: 100%;
             z-index: 0;
             pointer-events: none;
+            transition: opacity 0.4s ease;
         }
 
         .main-content {
@@ -63,20 +141,21 @@
             #bgCanvas { display: none; }
         }
 
+        /* ===== SPLASH ===== */
         #splash {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: #000000;
+            background: var(--bg);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             z-index: 9999;
-            color: #e0e8f0;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            color: var(--text);
+            transition: opacity 0.8s ease, visibility 0.8s ease, background-color 0.4s ease;
         }
 
         #splash.hidden {
@@ -89,12 +168,12 @@
             font-size: 4rem;
             font-weight: 700;
             letter-spacing: -1px;
-            background: linear-gradient(135deg, #42a5f5, #aa80ff, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             animation: pulseGlow 2s infinite alternate;
-            filter: drop-shadow(0 0 40px rgba(66, 165, 245, 0.4));
+            filter: drop-shadow(0 0 40px var(--accent-glow));
         }
 
         @keyframes pulseGlow {
@@ -106,11 +185,11 @@
             margin-top: 30px;
             width: 60px;
             height: 60px;
-            border: 4px solid rgba(66, 165, 245, 0.1);
-            border-top: 4px solid #42a5f5;
+            border: 4px solid var(--accent-soft);
+            border-top: 4px solid var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.2);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
         @keyframes spin {
@@ -127,17 +206,19 @@
             to { opacity: 1; }
         }
 
+        /* ===== NAVBAR ===== */
         .navbar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(0, 0, 0, 0.92);
+            background: var(--bg-navbar);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(66, 165, 245, 0.15);
+            border-bottom: 1px solid var(--border);
             padding: 14px 0;
-            box-shadow: 0 0 40px rgba(66, 165, 245, 0.05);
+            box-shadow: var(--shadow-navbar);
+            transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         .navbar .container {
@@ -145,8 +226,17 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
+            gap: 12px;
         }
 
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== LOGO PNG TRANSPARENTE ADAPTATIVO ===== */
         .logo {
             display: flex;
             align-items: center;
@@ -156,48 +246,121 @@
             letter-spacing: -0.5px;
             text-decoration: none;
             flex-shrink: 0;
+            padding: 4px 6px;
+            border-radius: 14px;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* ===== Logo con imagen como marca de página ===== */
+        .logo-img-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 14px;
+            background: transparent;
+            transition: box-shadow 0.4s ease, transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img-wrap {
+            transform: scale(1.05);
+        }
+
         .logo-img {
-            height: 46px;
+            height: 44px;
             width: auto;
             max-width: 220px;
             display: block;
             object-fit: contain;
-            /* Integra el fondo blanco de la imagen al tema oscuro */
-            filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.05);
-            transition: filter 0.3s ease, transform 0.3s ease;
             border-radius: 6px;
+            transition: filter 0.4s ease, transform 0.3s ease;
         }
 
-        .logo:hover .logo-img {
-            transform: scale(1.04);
-            filter: invert(1) hue-rotate(180deg) brightness(1.3) contrast(1.1)
-                    drop-shadow(0 0 14px rgba(66, 165, 245, 0.55));
+        /* MODO NOCTURNO: PNG claro + halo azul/cian */
+        html[data-theme="dark"] .logo-img {
+            filter:
+                drop-shadow(0 0 2px rgba(66, 165, 245, 0.9))
+                drop-shadow(0 0 8px rgba(66, 165, 245, 0.6))
+                drop-shadow(0 0 18px rgba(124, 77, 255, 0.35));
         }
 
-        /* Estilos antiguos del logo (por compatibilidad, ya no se usan con la imagen) */
-        .logo i {
-            font-size: 1.8rem;
-            color: #42a5f5;
-            filter: drop-shadow(0 0 12px #42a5f5aa);
-            animation: iconPulse 3s infinite;
+        html[data-theme="dark"] .logo:hover .logo-img {
+            filter:
+                drop-shadow(0 0 4px rgba(66, 165, 245, 1))
+                drop-shadow(0 0 12px rgba(66, 165, 245, 0.8))
+                drop-shadow(0 0 26px rgba(124, 77, 255, 0.5));
         }
 
-        @keyframes iconPulse {
-            0%, 100% { filter: drop-shadow(0 0 12px #42a5f5aa); }
-            50% { filter: drop-shadow(0 0 30px #42a5f5cc); }
+        html[data-theme="dark"] .logo-img-wrap {
+            box-shadow: 0 0 22px 2px rgba(66, 165, 245, 0.18);
         }
 
-        .logo span {
-            background: linear-gradient(135deg, #42a5f5, #aa80ff, #7c4dff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            filter: drop-shadow(0 0 12px rgba(66, 165, 245, 0.3));
+        /* MODO DIURNO: PNG convertido a negro para verse sobre claro */
+        html[data-theme="light"] .logo-img {
+            filter:
+                brightness(0)
+                drop-shadow(0 0 2px rgba(25, 118, 210, 0.6))
+                drop-shadow(0 0 6px rgba(25, 118, 210, 0.35));
         }
 
+        html[data-theme="light"] .logo:hover .logo-img {
+            filter:
+                brightness(0)
+                drop-shadow(0 0 4px rgba(25, 118, 210, 0.9))
+                drop-shadow(0 0 10px rgba(25, 118, 210, 0.55));
+        }
+
+        html[data-theme="light"] .logo-img-wrap {
+            box-shadow: 0 0 18px 2px rgba(25, 118, 210, 0.10);
+        }
+
+        /* ===== BOTÓN TOGGLE TEMA ===== */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+            height: 42px;
+            padding: 0 14px;
+            border-radius: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s, color 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-soft);
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px var(--accent-soft);
+        }
+
+        .theme-toggle i {
+            font-size: 1.05rem;
+            color: var(--accent);
+            transition: transform 0.4s ease;
+        }
+
+        .theme-toggle:hover i {
+            transform: rotate(20deg);
+        }
+
+        .theme-toggle .label-toggle {
+            display: inline-block;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .theme-toggle .label-toggle { display: none; }
+            .theme-toggle { width: 42px; padding: 0; }
+        }
+
+        /* ===== NAV LINKS ===== */
         .nav-links {
             display: flex;
             align-items: center;
@@ -208,42 +371,44 @@
         }
 
         .nav-links a {
-            color: #8aa0c0;
+            color: var(--text-soft);
             transition: color 0.2s, text-shadow 0.2s;
             letter-spacing: 0.2px;
             position: relative;
         }
 
         .nav-links a:hover {
-            color: #f0f4ff;
-            text-shadow: 0 0 20px rgba(66, 165, 245, 0.3);
+            color: var(--text-strong);
+            text-shadow: 0 0 20px var(--accent-glow);
         }
 
         .nav-cta {
-            background: linear-gradient(135deg, #42a5f5, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-3));
             padding: 8px 22px;
             border-radius: 40px;
             font-weight: 600;
             color: #fff !important;
             transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.2);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
         .nav-cta:hover {
             transform: scale(1.04);
-            box-shadow: 0 0 50px rgba(66, 165, 245, 0.5);
+            box-shadow: 0 0 50px var(--accent-glow);
             color: #fff !important;
         }
 
+        /* ===== HERO ===== */
         .hero {
             padding: 140px 0 60px;
             background:
-                radial-gradient(ellipse at 20% 30%, rgba(66, 165, 245, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 30%, var(--accent-soft) 0%, transparent 60%),
                 radial-gradient(ellipse at 80% 70%, rgba(124, 77, 255, 0.06) 0%, transparent 50%),
                 transparent;
-            border-bottom: 1px solid rgba(66, 165, 245, 0.08);
+            border-bottom: 1px solid var(--border-soft);
             position: relative;
             overflow: hidden;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         .hero-grid {
@@ -261,22 +426,23 @@
             letter-spacing: -1.5px;
             line-height: 1.1;
             margin-bottom: 20px;
+            color: var(--text-strong);
         }
 
         .hero h1 .highlight {
-            background: linear-gradient(135deg, #42a5f5, #aa80ff, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            filter: drop-shadow(0 0 30px rgba(66, 165, 245, 0.3));
+            filter: drop-shadow(0 0 30px var(--accent-glow));
         }
 
         .hero p {
             font-size: 1.1rem;
-            color: #a0b8d0;
+            color: var(--text-soft);
             max-width: 500px;
             margin-bottom: 30px;
-            text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
         }
 
         .hero-badges {
@@ -291,25 +457,24 @@
             align-items: center;
             gap: 8px;
             font-size: 0.9rem;
-            color: #c0d8f0;
-            background: rgba(66, 165, 245, 0.06);
+            color: var(--text-soft);
+            background: var(--accent-soft);
             padding: 6px 14px;
             border-radius: 40px;
-            border: 1px solid rgba(66, 165, 245, 0.10);
+            border: 1px solid var(--border);
             backdrop-filter: blur(4px);
-            box-shadow: 0 0 20px rgba(66, 165, 245, 0.03);
+            box-shadow: 0 0 20px var(--accent-soft);
         }
 
         .hero-badges i {
-            color: #42a5f5;
-            filter: drop-shadow(0 0 8px #42a5f566);
+            color: var(--accent);
         }
 
         .btn-primary {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: linear-gradient(135deg, #42a5f5, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-3));
             padding: 14px 36px;
             border-radius: 60px;
             font-weight: 600;
@@ -318,33 +483,33 @@
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
             font-family: 'Space Grotesk', sans-serif;
-            box-shadow: 0 0 40px rgba(66, 165, 245, 0.2);
+            box-shadow: 0 0 40px var(--accent-soft);
         }
 
         .btn-primary:hover {
             transform: scale(1.04);
-            box-shadow: 0 0 60px rgba(66, 165, 245, 0.5);
+            box-shadow: 0 0 60px var(--accent-glow);
         }
 
         .btn-secondary {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
             padding: 14px 36px;
             border-radius: 60px;
             font-weight: 500;
-            color: #e0e8f0;
-            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+            color: var(--text);
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
             font-family: 'Space Grotesk', sans-serif;
             backdrop-filter: blur(4px);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(66, 165, 245, 0.3);
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.05);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
         .hero-animation {
@@ -358,7 +523,7 @@
         dotlottie-wc {
             width: 450px;
             height: 450px;
-            filter: drop-shadow(0 20px 30px rgba(66, 165, 245, 0.2));
+            filter: drop-shadow(0 20px 30px var(--accent-soft));
             animation: flotar 4s ease-in-out infinite;
         }
 
@@ -375,11 +540,11 @@
         }
 
         .stat-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 20px;
             padding: 24px 16px;
             text-align: center;
-            border: 1px solid rgba(66, 165, 245, 0.06);
+            border: 1px solid var(--border-soft);
             transition: all 0.4s ease;
             backdrop-filter: blur(4px);
             position: relative;
@@ -393,33 +558,28 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle at center, rgba(66, 165, 245, 0.03) 0%, transparent 60%);
+            background: radial-gradient(circle at center, var(--accent-soft) 0%, transparent 60%);
             opacity: 0;
             transition: opacity 0.4s;
         }
 
-        .stat-card:hover::before {
-            opacity: 1;
-        }
+        .stat-card:hover::before { opacity: 1; }
 
         .stat-card:hover {
             transform: translateY(-6px);
-            border-color: rgba(66, 165, 245, 0.2);
-            box-shadow: 0 0 50px rgba(66, 165, 245, 0.06);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 50px var(--accent-soft);
         }
 
         .stat-card .icon-wrap {
             font-size: 2.8rem;
-            color: #42a5f5;
+            color: var(--accent);
             margin-bottom: 10px;
             display: inline-block;
-            filter: drop-shadow(0 0 16px #42a5f544);
             transition: transform 0.3s;
         }
 
-        .stat-card:hover .icon-wrap {
-            transform: scale(1.05);
-        }
+        .stat-card:hover .icon-wrap { transform: scale(1.05); }
 
         .stat-card:nth-child(1) .icon-wrap { animation: floatIcon 3s ease-in-out infinite; }
         .stat-card:nth-child(2) .icon-wrap { animation: pulseIcon 2s ease-in-out infinite; }
@@ -431,8 +591,8 @@
         }
 
         @keyframes pulseIcon {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px #42a5f544); }
-            50% { transform: scale(1.1); filter: drop-shadow(0 0 40px #42a5f5aa); }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
 
         @keyframes spinIcon {
@@ -444,12 +604,12 @@
             font-size: 1rem;
             font-weight: 600;
             margin-bottom: 2px;
-            color: #e0e8f0;
+            color: var(--text);
         }
 
         .stat-card p {
             font-size: 0.85rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
             margin: 0;
         }
 
@@ -458,7 +618,7 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #42a5f5;
+            background: var(--accent);
             margin-right: 6px;
             animation: dotPulse 1.5s infinite;
         }
@@ -468,24 +628,23 @@
             50% { opacity: 1; transform: scale(1.2); }
         }
 
+        /* ===== SECTION BASE ===== */
         .section {
             padding: 70px 0;
-            border-bottom: 1px solid rgba(66, 165, 245, 0.04);
+            border-bottom: 1px solid var(--border-soft);
             position: relative;
+            transition: border-color 0.4s ease;
         }
 
-        .section:last-of-type {
-            border-bottom: none;
-        }
+        .section:last-of-type { border-bottom: none; }
 
         .section-label {
             font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: #42a5f5;
+            color: var(--accent);
             margin-bottom: 6px;
-            text-shadow: 0 0 20px rgba(66, 165, 245, 0.15);
         }
 
         .section-title {
@@ -493,19 +652,19 @@
             font-weight: 700;
             letter-spacing: -0.5px;
             margin-bottom: 14px;
+            color: var(--text-strong);
         }
 
         .section-title .highlight {
-            background: linear-gradient(135deg, #42a5f5, #aa80ff, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            filter: drop-shadow(0 0 20px rgba(66, 165, 245, 0.2));
         }
 
         .section-sub {
             font-size: 1.05rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
             max-width: 640px;
         }
 
@@ -517,74 +676,73 @@
         }
 
         .service-showcase-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 24px;
             padding: 32px 24px;
-            border: 1px solid rgba(66, 165, 245, 0.06);
+            border: 1px solid var(--border-soft);
             text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s;
             backdrop-filter: blur(4px);
         }
 
         .service-showcase-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 0 60px rgba(66, 165, 245, 0.08);
-            border-color: rgba(66, 165, 245, 0.2);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-hover);
         }
 
         .service-showcase-card .icon-wrapper {
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: rgba(66, 165, 245, 0.08);
+            background: var(--accent-soft);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 16px;
             font-size: 2.4rem;
-            color: #42a5f5;
+            color: var(--accent);
             transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 0 20px rgba(66, 165, 245, 0.05);
         }
 
         .service-showcase-card:hover .icon-wrapper {
-            background: rgba(66, 165, 245, 0.15);
             transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(66, 165, 245, 0.15);
+            box-shadow: 0 0 40px var(--accent-soft);
         }
 
         .service-showcase-card h3 {
             font-size: 1.2rem;
             font-weight: 600;
             margin-bottom: 8px;
+            color: var(--text-strong);
         }
 
         .service-showcase-card p {
             font-size: 0.95rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
             margin-bottom: 12px;
         }
 
         .service-showcase-card .tag {
             display: inline-block;
-            background: rgba(66, 165, 245, 0.06);
-            color: #64b5f6;
+            background: var(--accent-soft);
+            color: var(--accent);
             font-size: 0.7rem;
             font-weight: 600;
             padding: 4px 14px;
             border-radius: 40px;
-            border: 1px solid rgba(66, 165, 245, 0.08);
-            box-shadow: 0 0 12px rgba(66, 165, 245, 0.05);
+            border: 1px solid var(--border);
         }
 
+        /* ===== PRICING ===== */
         .pricing-wrap {
             overflow-x: auto;
             margin-top: 32px;
             border-radius: 24px;
-            border: 1px solid rgba(66, 165, 245, 0.08);
-            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
             backdrop-filter: blur(4px);
-            box-shadow: 0 0 60px rgba(66, 165, 245, 0.03);
+            box-shadow: var(--shadow-card);
         }
 
         .pricing-table {
@@ -597,10 +755,10 @@
         .pricing-table th {
             text-align: left;
             padding: 18px 24px;
-            background: rgba(66, 165, 245, 0.04);
+            background: var(--accent-soft);
             font-weight: 700;
-            color: #b0c8e0;
-            border-bottom: 1px solid rgba(66, 165, 245, 0.08);
+            color: var(--text-soft);
+            border-bottom: 1px solid var(--border);
             text-transform: uppercase;
             font-size: 0.75rem;
             letter-spacing: 1px;
@@ -608,30 +766,28 @@
 
         .pricing-table td {
             padding: 16px 24px;
-            border-bottom: 1px solid rgba(66, 165, 245, 0.04);
-            color: #d6e0f0;
+            border-bottom: 1px solid var(--border-soft);
+            color: var(--text);
         }
 
-        .pricing-table tr:last-child td {
-            border-bottom: none;
-        }
+        .pricing-table tr:last-child td { border-bottom: none; }
 
         .pricing-table .modalidad {
             font-size: 0.8rem;
-            color: #6a809a;
+            color: var(--text-muted);
         }
 
         .pricing-table .price-range {
             font-weight: 700;
-            color: #64b5f6;
+            color: var(--accent);
             white-space: nowrap;
-            text-shadow: 0 0 16px rgba(66, 165, 245, 0.15);
         }
 
         .pricing-table tr:hover td {
-            background: rgba(66, 165, 245, 0.02);
+            background: var(--accent-soft);
         }
 
+        /* ===== PAYMENT ===== */
         .payment-methods-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -640,38 +796,38 @@
         }
 
         .payment-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 20px;
             padding: 28px 20px;
             text-align: center;
-            border: 1px solid rgba(66, 165, 245, 0.06);
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            border: 1px solid var(--border-soft);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s;
             backdrop-filter: blur(4px);
         }
 
         .payment-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 0 50px rgba(66, 165, 245, 0.06);
-            border-color: rgba(66, 165, 245, 0.2);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-hover);
         }
 
         .payment-card .payment-icon {
             font-size: 3rem;
-            color: #42a5f5;
+            color: var(--accent);
             margin-bottom: 10px;
             display: block;
-            filter: drop-shadow(0 0 16px #42a5f544);
         }
 
         .payment-card h4 {
             font-size: 1rem;
             font-weight: 600;
             margin-bottom: 4px;
+            color: var(--text-strong);
         }
 
         .payment-card p {
             font-size: 0.85rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
         }
 
         .payment-more-info {
@@ -681,8 +837,8 @@
 
         .payment-more-info .btn-info {
             background: transparent;
-            border: 1px solid rgba(66, 165, 245, 0.15);
-            color: #b0c8e0;
+            border: 1px solid var(--border);
+            color: var(--text-soft);
             padding: 12px 32px;
             border-radius: 60px;
             font-weight: 500;
@@ -695,12 +851,13 @@
         }
 
         .payment-more-info .btn-info:hover {
-            background: rgba(66, 165, 245, 0.04);
-            border-color: rgba(66, 165, 245, 0.3);
-            color: #e0e8f0;
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.05);
+            background: var(--accent-soft);
+            border-color: var(--border-hover);
+            color: var(--text);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
+        /* ===== MODALES ===== */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -708,7 +865,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.55);
             backdrop-filter: blur(12px);
             z-index: 2000;
             justify-content: center;
@@ -716,9 +873,11 @@
             animation: fadeInModal 0.3s ease;
         }
 
-        .modal-overlay.active {
-            display: flex;
+        html[data-theme="light"] .modal-overlay {
+            background: rgba(240, 244, 250, 0.7);
         }
+
+        .modal-overlay.active { display: flex; }
 
         @keyframes fadeInModal {
             from { opacity: 0; transform: scale(0.96); }
@@ -726,16 +885,18 @@
         }
 
         .modal-content {
-            background: #0a0e17;
+            background: var(--bg-modal);
             border-radius: 28px;
             padding: 40px 36px;
             max-width: 640px;
             width: 90%;
             max-height: 80vh;
             overflow-y: auto;
-            border: 1px solid rgba(66, 165, 245, 0.08);
-            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(66, 165, 245, 0.03);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-modal);
             position: relative;
+            color: var(--text);
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         }
 
         .modal-content .close-modal {
@@ -744,14 +905,14 @@
             right: 20px;
             background: none;
             border: none;
-            color: #6a809a;
+            color: var(--text-muted);
             font-size: 1.6rem;
             cursor: pointer;
             transition: color 0.2s, transform 0.2s;
         }
 
         .modal-content .close-modal:hover {
-            color: #e0e8f0;
+            color: var(--text);
             transform: rotate(90deg);
         }
 
@@ -759,18 +920,18 @@
             font-size: 1.8rem;
             font-weight: 700;
             margin-bottom: 8px;
+            color: var(--text-strong);
         }
 
         .modal-content h2 .highlight {
-            background: linear-gradient(135deg, #42a5f5, #aa80ff, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            filter: drop-shadow(0 0 20px rgba(66, 165, 245, 0.15));
         }
 
         .modal-content .modal-sub {
-            color: #8aa0c0;
+            color: var(--text-soft);
             margin-bottom: 24px;
             font-size: 0.95rem;
         }
@@ -780,65 +941,64 @@
             align-items: flex-start;
             gap: 16px;
             padding: 16px 0;
-            border-bottom: 1px solid rgba(66, 165, 245, 0.04);
+            border-bottom: 1px solid var(--border-soft);
         }
 
-        .modal-content .payment-detail:last-child {
-            border-bottom: none;
-        }
+        .modal-content .payment-detail:last-child { border-bottom: none; }
 
         .modal-content .payment-detail i {
             font-size: 1.8rem;
-            color: #42a5f5;
+            color: var(--accent);
             width: 40px;
             text-align: center;
             margin-top: 2px;
-            filter: drop-shadow(0 0 12px #42a5f544);
         }
 
-        .modal-content .payment-detail .info {
-            flex: 1;
-        }
+        .modal-content .payment-detail .info { flex: 1; }
 
         .modal-content .payment-detail .info h4 {
             font-weight: 600;
             font-size: 1rem;
+            color: var(--text-strong);
         }
 
         .modal-content .payment-detail .info p {
             font-size: 0.9rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
         }
 
+        /* ===== PROTOCOLOS ===== */
         .protocol-block {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 24px;
             padding: 40px 32px;
-            border: 1px solid rgba(66, 165, 245, 0.08);
+            border: 1px solid var(--border);
             margin-top: 30px;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
             align-items: center;
             backdrop-filter: blur(4px);
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
         }
 
         .protocol-block .text h3 {
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 12px;
+            color: var(--text-strong);
         }
 
         .protocol-block .text p {
-            color: #8aa0c0;
+            color: var(--text-soft);
             margin-bottom: 12px;
         }
 
         .protocol-block .text ul {
             list-style: none;
             font-size: 0.95rem;
-            color: #b0c8e0;
+            color: var(--text-soft);
         }
 
         .protocol-block .text ul li {
@@ -848,10 +1008,7 @@
             gap: 10px;
         }
 
-        .protocol-block .text ul li i {
-            color: #42a5f5;
-            filter: drop-shadow(0 0 6px #42a5f544);
-        }
+        .protocol-block .text ul li i { color: var(--accent); }
 
         .protocol-block .icon-grid {
             display: grid;
@@ -860,33 +1017,33 @@
         }
 
         .protocol-block .icon-grid .icon-box {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 16px;
             padding: 20px 12px;
             text-align: center;
-            border: 1px solid rgba(66, 165, 245, 0.04);
+            border: 1px solid var(--border-soft);
             transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
 
         .protocol-block .icon-grid .icon-box:hover {
-            background: rgba(66, 165, 245, 0.04);
-            border-color: rgba(66, 165, 245, 0.12);
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.03);
+            background: var(--accent-soft);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
         .protocol-block .icon-grid .icon-box i {
             font-size: 2rem;
-            color: #42a5f5;
+            color: var(--accent);
             margin-bottom: 6px;
-            filter: drop-shadow(0 0 8px #42a5f544);
         }
 
         .protocol-block .icon-grid .icon-box span {
             display: block;
             font-size: 0.8rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
         }
 
+        /* ===== SOPORTE ===== */
         .support-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -895,38 +1052,39 @@
         }
 
         .support-item {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 16px;
             padding: 24px 20px;
             text-align: center;
-            border: 1px solid rgba(66, 165, 245, 0.06);
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-soft);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
             backdrop-filter: blur(4px);
         }
 
         .support-item:hover {
             transform: translateY(-4px);
-            border-color: rgba(66, 165, 245, 0.2);
-            box-shadow: 0 0 40px rgba(66, 165, 245, 0.04);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 40px var(--accent-soft);
         }
 
         .support-item i {
             font-size: 2.2rem;
-            color: #42a5f5;
+            color: var(--accent);
             margin-bottom: 10px;
-            filter: drop-shadow(0 0 12px #42a5f544);
         }
 
         .support-item h4 {
             font-size: 1rem;
             font-weight: 600;
+            color: var(--text-strong);
         }
 
         .support-item p {
             font-size: 0.85rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
         }
 
+        /* ===== CALIDAD ===== */
         .compliance-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -935,12 +1093,12 @@
         }
 
         .compliance-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 24px;
             padding: 40px 30px;
-            border: 1px solid rgba(66, 165, 245, 0.08);
+            border: 1px solid var(--border);
             text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s;
             backdrop-filter: blur(4px);
             position: relative;
             overflow: hidden;
@@ -953,69 +1111,67 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle at center, rgba(66, 165, 245, 0.05) 0%, transparent 60%);
+            background: radial-gradient(circle at center, var(--accent-soft) 0%, transparent 60%);
             opacity: 0;
             transition: opacity 0.4s;
         }
 
-        .compliance-card:hover::before {
-            opacity: 1;
-        }
+        .compliance-card:hover::before { opacity: 1; }
 
         .compliance-card:hover {
             transform: translateY(-8px);
-            border-color: rgba(66, 165, 245, 0.25);
-            box-shadow: 0 0 60px rgba(66, 165, 245, 0.08);
+            border-color: var(--border-hover);
+            box-shadow: 0 0 60px var(--accent-soft);
         }
 
         .compliance-icon-wrap {
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            background: rgba(66, 165, 245, 0.06);
+            background: var(--accent-soft);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
             font-size: 3rem;
-            color: #42a5f5;
-            border: 2px solid rgba(66, 165, 245, 0.15);
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.1);
+            color: var(--accent);
+            border: 2px solid var(--border);
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .compliance-card:hover .compliance-icon-wrap {
             transform: scale(1.1);
-            box-shadow: 0 0 50px rgba(66, 165, 245, 0.25);
+            box-shadow: 0 0 50px var(--accent-soft);
         }
 
         .compliance-card h3 {
             font-size: 1.3rem;
             font-weight: 700;
             margin-bottom: 12px;
-            color: #f0f4ff;
+            color: var(--text-strong);
         }
 
         .compliance-card p {
             font-size: 0.95rem;
-            color: #8aa0c0;
+            color: var(--text-soft);
             line-height: 1.5;
         }
 
         .compliance-tag {
             display: inline-block;
             margin-top: 16px;
-            background: rgba(66, 165, 245, 0.1);
-            color: #64b5f6;
+            background: var(--accent-soft);
+            color: var(--accent);
             font-size: 0.75rem;
             font-weight: 600;
             padding: 6px 16px;
             border-radius: 40px;
-            border: 1px solid rgba(66, 165, 245, 0.2);
+            border: 1px solid var(--border);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
+        /* ===== CONTACTO ===== */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1027,10 +1183,11 @@
             font-size: 1.4rem;
             font-weight: 600;
             margin-bottom: 12px;
+            color: var(--text-strong);
         }
 
         .contact-info p {
-            color: #8aa0c0;
+            color: var(--text-soft);
             margin-bottom: 20px;
         }
 
@@ -1040,86 +1197,59 @@
             gap: 14px;
             margin-bottom: 10px;
             font-size: 0.95rem;
+            color: var(--text);
         }
 
         .contact-detail i {
             width: 24px;
-            color: #42a5f5;
-            filter: drop-shadow(0 0 8px #42a5f544);
+            color: var(--accent);
         }
 
         .contact-detail a {
-            color: #e0e8f0;
-            transition: color 0.2s, text-shadow 0.2s;
+            color: var(--text);
+            transition: color 0.2s;
         }
 
         .contact-detail a:hover {
-            color: #42a5f5;
-            text-shadow: 0 0 16px rgba(66, 165, 245, 0.2);
+            color: var(--accent);
         }
 
         .hours-box {
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--bg-card);
             border-radius: 20px;
             padding: 24px;
-            border: 1px solid rgba(66, 165, 245, 0.06);
+            border: 1px solid var(--border-soft);
             backdrop-filter: blur(4px);
+            color: var(--text);
         }
 
         .hours-box h4 {
             font-weight: 600;
             margin-bottom: 12px;
+            color: var(--text-strong);
         }
 
         .hours-box .day {
             display: flex;
             justify-content: space-between;
             padding: 6px 0;
-            border-bottom: 1px solid rgba(66, 165, 245, 0.04);
+            border-bottom: 1px solid var(--border-soft);
             font-size: 0.9rem;
         }
 
-        .hours-box .day:last-child {
-            border-bottom: none;
-        }
+        .hours-box .day:last-child { border-bottom: none; }
 
         .hours-box .day .time {
-            color: #8aa0c0;
+            color: var(--text-soft);
         }
 
-        .footer-bottom {
-            margin-top: 40px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(66, 165, 245, 0.04);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: #6a809a;
-        }
-
-        .footer-bottom .socials {
-            display: flex;
-            gap: 16px;
-        }
-
-        .footer-bottom .socials a {
-            color: #6a809a;
-            transition: color 0.2s, text-shadow 0.2s;
-        }
-
-        .footer-bottom .socials a:hover {
-            color: #42a5f5;
-            text-shadow: 0 0 16px rgba(66, 165, 245, 0.2);
-        }
-
+        /* ===== CHAT ===== */
         .chat-btn {
             position: fixed;
             bottom: 28px;
             right: 28px;
             z-index: 999;
-            background: linear-gradient(135deg, #42a5f5, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-3));
             border: none;
             border-radius: 60px;
             padding: 16px 28px;
@@ -1129,7 +1259,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            box-shadow: 0 0 50px rgba(66, 165, 245, 0.3);
+            box-shadow: 0 0 50px var(--accent-soft);
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.3s;
             font-family: 'Space Grotesk', sans-serif;
@@ -1139,13 +1269,10 @@
 
         .chat-btn:hover {
             transform: scale(1.06);
-            box-shadow: 0 0 80px rgba(66, 165, 245, 0.6);
+            box-shadow: 0 0 80px var(--accent-glow);
         }
 
-        .chat-btn i {
-            font-size: 1.4rem;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
-        }
+        .chat-btn i { font-size: 1.4rem; }
 
         .chat-window {
             position: fixed;
@@ -1154,20 +1281,19 @@
             z-index: 998;
             width: 400px;
             max-width: calc(100vw - 48px);
-            background: #080c16;
+            background: var(--bg-chat);
             border-radius: 28px;
-            border: 1px solid rgba(66, 165, 245, 0.10);
-            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(66, 165, 245, 0.03);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-modal);
             display: none;
             flex-direction: column;
             overflow: hidden;
             backdrop-filter: blur(20px);
             animation: slideUp 0.3s ease;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
         }
 
-        .chat-window.open {
-            display: flex;
-        }
+        .chat-window.open { display: flex; }
 
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(30px) scale(0.94); }
@@ -1176,8 +1302,8 @@
 
         .chat-header {
             padding: 18px 22px;
-            background: rgba(255, 255, 255, 0.02);
-            border-bottom: 1px solid rgba(66, 165, 245, 0.06);
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-soft);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1191,17 +1317,17 @@
 
         .chat-header .left i {
             font-size: 1.8rem;
-            color: #42a5f5;
-            filter: drop-shadow(0 0 16px #42a5f566);
+            color: var(--accent);
         }
 
         .chat-header .left div {
             font-weight: 600;
+            color: var(--text-strong);
         }
 
         .chat-header .left span {
             font-size: 0.7rem;
-            color: #6a809a;
+            color: var(--text-muted);
             display: block;
             margin-top: 2px;
         }
@@ -1209,14 +1335,14 @@
         .chat-header .close {
             background: none;
             border: none;
-            color: #6a809a;
+            color: var(--text-muted);
             font-size: 1.3rem;
             cursor: pointer;
             transition: color 0.2s, transform 0.2s;
         }
 
         .chat-header .close:hover {
-            color: #f0f4ff;
+            color: var(--text);
             transform: rotate(90deg);
         }
 
@@ -1239,33 +1365,31 @@
 
         .chat-body .msg.bot {
             align-self: flex-start;
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--bg-card);
             border-bottom-left-radius: 4px;
-            color: #d6e0f0;
-            border: 1px solid rgba(66, 165, 245, 0.06);
-            box-shadow: 0 0 20px rgba(66, 165, 245, 0.02);
+            color: var(--text);
+            border: 1px solid var(--border-soft);
         }
 
         .chat-body .msg.user {
             align-self: flex-end;
-            background: linear-gradient(135deg, #42a5f5, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-3));
             border-bottom-right-radius: 4px;
             color: #fff;
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.15);
         }
 
         .chat-body .typing {
             align-self: flex-start;
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--bg-card);
             padding: 12px 20px;
             border-radius: 18px;
             border-bottom-left-radius: 4px;
             font-size: 0.85rem;
-            color: #6a809a;
+            color: var(--text-muted);
             display: flex;
             align-items: center;
             gap: 6px;
-            border: 1px solid rgba(66, 165, 245, 0.04);
+            border: 1px solid var(--border-soft);
         }
 
         .chat-body .typing .dot {
@@ -1284,36 +1408,34 @@
 
         .chat-footer {
             padding: 12px 16px 16px;
-            border-top: 1px solid rgba(66, 165, 245, 0.06);
+            border-top: 1px solid var(--border-soft);
             display: flex;
             gap: 10px;
-            background: rgba(0, 0, 0, 0.3);
+            background: var(--bg-card);
         }
 
         .chat-footer input {
             flex: 1;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(66, 165, 245, 0.08);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
             border-radius: 40px;
             padding: 10px 18px;
-            color: #d6e0f0;
+            color: var(--text);
             font-family: 'Space Grotesk', sans-serif;
             font-size: 0.9rem;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.4s ease;
         }
 
-        .chat-footer input::placeholder {
-            color: #4a5a70;
-        }
+        .chat-footer input::placeholder { color: var(--text-muted); }
 
         .chat-footer input:focus {
-            border-color: #42a5f5;
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.05);
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
         .chat-footer button {
-            background: linear-gradient(135deg, #42a5f5, #7c4dff);
+            background: linear-gradient(135deg, var(--accent), var(--accent-3));
             border: none;
             border-radius: 40px;
             padding: 10px 20px;
@@ -1322,13 +1444,12 @@
             cursor: pointer;
             transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
             font-family: 'Space Grotesk', sans-serif;
-            box-shadow: 0 0 30px rgba(66, 165, 245, 0.1);
+            box-shadow: 0 0 30px var(--accent-soft);
         }
 
         .chat-footer button:hover {
-            opacity: 0.85;
+            opacity: 0.9;
             transform: scale(1.04);
-            box-shadow: 0 0 40px rgba(66, 165, 245, 0.2);
         }
 
         .mail-options-grid {
@@ -1342,11 +1463,11 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(66, 165, 245, 0.1);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             padding: 16px;
             border-radius: 16px;
-            color: #e0e8f0;
+            color: var(--text);
             font-family: 'Space Grotesk', sans-serif;
             font-size: 0.95rem;
             font-weight: 600;
@@ -1356,10 +1477,9 @@
         }
 
         .mail-option-btn:hover {
-            background: rgba(66, 165, 245, 0.08);
-            border-color: rgba(66, 165, 245, 0.3);
+            background: var(--accent-soft);
+            border-color: var(--border-hover);
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(66, 165, 245, 0.1);
         }
 
         .mail-option-btn i {
@@ -1371,28 +1491,29 @@
         .mail-option-btn.gmail i { color: #EA4335; }
         .mail-option-btn.outlook i { color: #0078D4; }
         .mail-option-btn.yahoo i { color: #6001D2; }
-        .mail-option-btn.default i { color: #42a5f5; }
+        .mail-option-btn.default i { color: var(--accent); }
 
         @media (max-width: 480px) {
             .mail-options-grid { grid-template-columns: 1fr; }
         }
 
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 992px) {
             .hero-grid { grid-template-columns: 1fr; gap: 40px; }
             .hero h1 { font-size: 2.6rem; }
             .hero p { max-width: 100%; }
             .hero-animation { order: -1; margin-bottom: 20px; }
             dotlottie-wc { width: 300px; height: 300px; }
-            .ti-main-wrapper { grid-template-columns: 1fr; gap: 20px; }
             .contact-grid { grid-template-columns: 1fr; gap: 30px; }
             .section-title { font-size: 2rem; }
             .protocol-block { grid-template-columns: 1fr; }
             .compliance-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-            .logo-img { height: 40px; max-width: 190px; }
+            .logo-img { height: 38px; max-width: 190px; }
         }
 
         @media (max-width: 768px) {
             .navbar .container { flex-direction: column; gap: 12px; }
+            .navbar-right { width: 100%; justify-content: center; }
             .nav-links { flex-wrap: wrap; justify-content: center; gap: 14px 18px; font-size: 0.85rem; }
             .hero { padding: 170px 0 50px; }
             .hero h1 { font-size: 2rem; }
@@ -1404,7 +1525,7 @@
             .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
             .payment-methods-grid { grid-template-columns: 1fr 1fr; }
             .compliance-grid { grid-template-columns: 1fr; }
-            .logo-img { height: 36px; max-width: 160px; }
+            .logo-img { height: 32px; max-width: 160px; }
         }
 
         @media (max-width: 480px) {
@@ -1417,7 +1538,7 @@
             .pricing-table th, .pricing-table td { padding: 12px 14px; }
             .payment-methods-grid { grid-template-columns: 1fr; }
             .modal-content { padding: 28px 20px; }
-            .logo-img { height: 32px; max-width: 140px; }
+            .logo-img { height: 28px; max-width: 130px; }
         }
     </style>
 </head>
@@ -1425,7 +1546,7 @@
     <canvas id="bgCanvas"></canvas>
 
     <div id="splash">
-        <h1>Anjeig</h1>
+        <h1>CW Tech</h1>
         <div class="loader"></div>
     </div>
 
@@ -1433,25 +1554,31 @@
 
         <nav class="navbar">
             <div class="container">
-                <!-- ===== LOGO CON IMAGEN COMO MARCA DE PÁGINA ===== -->
-                <a href="#" class="logo" aria-label="Anjeig TI — Soporte TI e Informática">
-                    <img
-                        src="img/cwtech.png"
-                        alt="Anjeig TI — Soporte TI e Informática"
-                        class="logo-img"
-                    />
+                <a href="#" class="logo" aria-label="CW Tech — Soporte TI e Informática">
+                    <span class="logo-img-wrap">
+                        <img
+                            src="TU_IMAGEN_AQUI"
+                            alt="CW Tech — Soporte TI e Informática"
+                            class="logo-img"
+                        />
+                    </span>
                 </a>
-                <!-- ================================================ -->
-                <ul class="nav-links">
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#precios">Precios</a></li>
-                    <li><a href="#pagos">Pagos</a></li>
-                    <li><a href="#protocolos">Protocolos</a></li>
-                    <li><a href="#soporte">Soporte</a></li>
-                    <li><a href="#calidad">Calidad</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                    <li><a href="#contacto" class="nav-cta"><i class="fas fa-paper-plane"></i> Cotizar</a></li>
-                </ul>
+                <div class="navbar-right">
+                    <ul class="nav-links">
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                        <li><a href="#pagos">Pagos</a></li>
+                        <li><a href="#protocolos">Protocolos</a></li>
+                        <li><a href="#soporte">Soporte</a></li>
+                        <li><a href="#calidad">Calidad</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#contacto" class="nav-cta"><i class="fas fa-paper-plane"></i> Cotizar</a></li>
+                    </ul>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                        <span class="label-toggle" id="themeLabel">Nocturno</span>
+                    </button>
+                </div>
             </div>
         </nav>
 
@@ -1482,16 +1609,16 @@
                             </a>
                         </div>
                     </div>
-                    
+
                     <div class="hero-animation">
-                        <dotlottie-wc 
-                            src="https://lottie.host/4db68bbd-31f6-4cd8-84eb-189de081159a/IGmMCqhzpt.lottie" 
-                            autoplay 
+                        <dotlottie-wc
+                            src="https://lottie.host/4db68bbd-31f6-4cd8-84eb-189de081159a/IGmMCqhzpt.lottie"
+                            autoplay
                             loop>
                         </dotlottie-wc>
                     </div>
                 </div>
-                
+
                 <div class="hero-stats">
                     <div class="stat-card">
                         <div class="icon-wrap"><i class="fas fa-headset"></i></div>
@@ -1813,33 +1940,34 @@
                 </div>
 
                 <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-                    <div style="background:rgba(255,255,255,0.02); border-radius:20px; padding:28px 24px; border:1px solid rgba(66,165,245,0.06); backdrop-filter:blur(4px); box-shadow:0 0 30px rgba(0,0,0,0.3);">
+                    <div style="background:var(--bg-card); border-radius:20px; padding:28px 24px; border:1px solid var(--border-soft); backdrop-filter:blur(4px); box-shadow:var(--shadow-card);">
                         <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px;">
-                            <i class="fas fa-fan" style="font-size:2.2rem; color:#42a5f5; filter:drop-shadow(0 0 12px #42a5f544);"></i>
-                            <h3 style="font-size:1.2rem; font-weight:600;">Mantenimiento Preventivo</h3>
+                            <i class="fas fa-fan" style="font-size:2.2rem; color:var(--accent);"></i>
+                            <h3 style="font-size:1.2rem; font-weight:600; color:var(--text-strong);">Mantenimiento Preventivo</h3>
                         </div>
-                        <ul style="list-style:none; color:#8aa0c0; font-size:0.95rem;">
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Limpieza de ventiladores y disipadores</li>
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Revisión de discos duros y estado de SSD</li>
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Actualización de drivers y sistema operativo</li>
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Optimización de rendimiento</li>
+                        <ul style="list-style:none; color:var(--text-soft); font-size:0.95rem;">
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Limpieza de ventiladores y disipadores</li>
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Revisión de discos duros y estado de SSD</li>
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Actualización de drivers y sistema operativo</li>
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Optimización de rendimiento</li>
                         </ul>
                     </div>
-                    <div style="background:rgba(255,255,255,0.02); border-radius:20px; padding:28px 24px; border:1px solid rgba(66,165,245,0.06); backdrop-filter:blur(4px); box-shadow:0 0 30px rgba(0,0,0,0.3);">
+                    <div style="background:var(--bg-card); border-radius:20px; padding:28px 24px; border:1px solid var(--border-soft); backdrop-filter:blur(4px); box-shadow:var(--shadow-card);">
                         <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px;">
-                            <i class="fas fa-clipboard-check" style="font-size:2.2rem; color:#42a5f5; filter:drop-shadow(0 0 12px #42a5f544);"></i>
-                            <h3 style="font-size:1.2rem; font-weight:600;">Procedimientos y Protocolos</h3>
+                            <i class="fas fa-clipboard-check" style="font-size:2.2rem; color:var(--accent);"></i>
+                            <h3 style="font-size:1.2rem; font-weight:600; color:var(--text-strong);">Procedimientos y Protocolos</h3>
                         </div>
-                        <ul style="list-style:none; color:#8aa0c0; font-size:0.95rem;">
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Políticas de seguridad y acceso</li>
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Plan de contingencia y recuperación</li>
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Gestión de actualizaciones y parches</li>
-                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 6px #42a5f544);"></i>Auditoría de seguridad anual</li>
+                        <ul style="list-style:none; color:var(--text-soft); font-size:0.95rem;">
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Políticas de seguridad y acceso</li>
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Plan de contingencia y recuperación</li>
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Gestión de actualizaciones y parches</li>
+                            <li style="padding:4px 0;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:10px;"></i>Auditoría de seguridad anual</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
+
         <section class="section" id="calidad">
             <div class="container">
                 <div class="section-label">Estándares y Normativas</div>
@@ -1914,7 +2042,7 @@
                     </div>
 
                     <div class="hours-box">
-                        <h4><i class="far fa-clock" style="color:#42a5f5; margin-right:10px; filter:drop-shadow(0 0 8px #42a5f544);"></i> Horario de atención</h4>
+                        <h4><i class="far fa-clock" style="color:var(--accent); margin-right:10px;"></i> Horario de atención</h4>
                         <div class="day">
                             <span>Lunes a Viernes</span>
                             <span class="time">10:00 – 20:00</span>
@@ -1925,10 +2053,10 @@
                         </div>
                         <div class="day">
                             <span>Domingos</span>
-                            <span class="time" style="color: #f06292;">Cerrado</span>
+                            <span class="time" style="color:#f06292;">Cerrado</span>
                         </div>
 
-                        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(66,165,245,0.06);">
+                        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-soft);">
                             <button class="btn-primary" id="openMailModal" style="width:100%; justify-content:center;">
                                 <i class="fas fa-envelope-open-text"></i> Enviar correo
                             </button>
@@ -1938,13 +2066,13 @@
             </div>
         </section>
     </div>
-    
+
     <div class="modal-overlay" id="mailModal">
         <div class="modal-content">
             <button class="close-modal" id="closeMailModal"><i class="fas fa-times"></i></button>
             <h2>¿Dónde desea <span class="highlight">escribirnos?</span></h2>
             <p class="modal-sub">Elija su proveedor de correo para abrir su bandeja de salida automáticamente.</p>
-            
+
             <div class="mail-options-grid">
                 <button class="mail-option-btn gmail" onclick="abrirCorreo('gmail')">
                     <i class="fab fa-google"></i> Gmail
@@ -1964,7 +2092,7 @@
 
     <button class="chat-btn" id="chatToggle" aria-label="Abrir asistente">
         <i class="fas fa-robot"></i>
-        <span>Asistente Anjeig</span>
+        <span>Asistente CW Tech</span>
     </button>
 
     <div class="chat-window" id="chatWindow">
@@ -1972,14 +2100,14 @@
             <div class="left">
                 <i class="fas fa-robot"></i>
                 <div>
-                    Asistente Anjeig
+                    Asistente CW Tech
                     <span>Conozco precios y pagos</span>
                 </div>
             </div>
             <button class="close" id="chatClose"><i class="fas fa-times"></i></button>
         </div>
         <div class="chat-body" id="chatBody">
-            <div class="msg bot">👋 ¡Hola! Soy el asistente de Anjeig. Puedo ayudarte con información sobre servicios, precios, medios de pago, protocolos, soporte y más. ¿Qué necesitas saber?</div>
+            <div class="msg bot">👋 ¡Hola! Soy el asistente de CW Tech. Puedo ayudarte con información sobre servicios, precios, medios de pago, protocolos, soporte y más. ¿Qué necesitas saber?</div>
         </div>
         <div class="chat-footer">
             <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." />
@@ -1988,57 +2116,88 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        /* ============================================================
+           TEMA DÍA / NOCHE
+           ============================================================ */
+        (function initTheme() {
+            const html = document.documentElement;
+            const saved = localStorage.getItem('cwtech-theme');
+            const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            const initial = saved || (prefersLight ? 'light' : 'dark');
+            html.setAttribute('data-theme', initial);
+        })();
+
+        document.addEventListener('DOMContentLoaded', function () {
             const splash = document.getElementById('splash');
-            setTimeout(function() {
+            setTimeout(function () {
                 splash.classList.add('hidden');
-            }, 2500);
+            }, 2200);
         });
 
-        const modal = document.getElementById('paymentModal');
-        const openBtn = document.getElementById('openPaymentModal');
-        const closeBtn = document.getElementById('closePaymentModal');
+        document.addEventListener('DOMContentLoaded', function () {
+            const html = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
 
-        openBtn.addEventListener('click', () => {
-            modal.classList.add('active');
-        });
+            function applyTheme(theme) {
+                html.setAttribute('data-theme', theme);
+                localStorage.setItem('cwtech-theme', theme);
 
-        closeBtn.addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-moon';
+                    label.textContent = 'Nocturno';
+                    toggle.setAttribute('aria-label', 'Cambiar a modo diurno');
+                } else {
+                    icon.className = 'fas fa-sun';
+                    label.textContent = 'Diurno';
+                    toggle.setAttribute('aria-label', 'Cambiar a modo nocturno');
+                }
 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
+                if (typeof window.redrawCanvasTheme === 'function') {
+                    window.redrawCanvasTheme();
+                }
             }
+
+            applyTheme(html.getAttribute('data-theme') || 'dark');
+
+            toggle.addEventListener('click', () => {
+                const current = html.getAttribute('data-theme') || 'dark';
+                applyTheme(current === 'dark' ? 'light' : 'dark');
+            });
         });
 
-        const mailModal = document.getElementById('mailModal');
-        const openMailModalBtn = document.getElementById('openMailModal');
-        const closeMailModalBtn = document.getElementById('closeMailModal');
+        /* ============================================================
+           MODALES
+           ============================================================ */
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('paymentModal');
+            const openBtn = document.getElementById('openPaymentModal');
+            const closeBtn = document.getElementById('closePaymentModal');
 
-        openMailModalBtn.addEventListener('click', () => {
-            mailModal.classList.add('active');
-        });
+            openBtn.addEventListener('click', () => modal.classList.add('active'));
+            closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
 
-        closeMailModalBtn.addEventListener('click', () => {
-            mailModal.classList.remove('active');
-        });
+            const mailModal = document.getElementById('mailModal');
+            const openMailModalBtn = document.getElementById('openMailModal');
+            const closeMailModalBtn = document.getElementById('closeMailModal');
 
-        mailModal.addEventListener('click', (e) => {
-            if (e.target === mailModal) {
-                mailModal.classList.remove('active');
-            }
+            openMailModalBtn.addEventListener('click', () => mailModal.classList.add('active'));
+            closeMailModalBtn.addEventListener('click', () => mailModal.classList.remove('active'));
+            mailModal.addEventListener('click', (e) => {
+                if (e.target === mailModal) mailModal.classList.remove('active');
+            });
         });
 
         function abrirCorreo(proveedor) {
             const emailDestino = 's.carmonawright@gmail.com';
-            const asunto = encodeURIComponent('Consulta desde Anjeig TI');
-            const cuerpo = encodeURIComponent('Hola equipo de Anjeig TI,\n\nMe gustaría solicitar información sobre...\n\nSaludos,');
-            
+            const asunto = encodeURIComponent('Consulta desde CW Tech');
+            const cuerpo = encodeURIComponent('Hola equipo de CW Tech,\n\nMe gustaría solicitar información sobre...\n\nSaludos,');
             let url = '';
-
-            switch(proveedor) {
+            switch (proveedor) {
                 case 'gmail':
                     url = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailDestino}&su=${asunto}&body=${cuerpo}`;
                     break;
@@ -2048,203 +2207,207 @@
                 case 'yahoo':
                     url = `https://compose.mail.yahoo.com/?to=${emailDestino}&subj=${asunto}&body=${cuerpo}`;
                     break;
-                case 'default':
                 default:
                     url = `mailto:${emailDestino}?subject=${asunto}&body=${cuerpo}`;
                     break;
             }
-
-            if(proveedor === 'default') {
+            if (proveedor === 'default') {
                 window.location.href = url;
             } else {
                 window.open(url, '_blank');
             }
-
-            mailModal.classList.remove('active');
+            const mailModal = document.getElementById('mailModal');
+            if (mailModal) mailModal.classList.remove('active');
         }
 
-        const chatToggle = document.getElementById('chatToggle');
-        const chatWindow = document.getElementById('chatWindow');
-        const chatClose = document.getElementById('chatClose');
-        const chatBody = document.getElementById('chatBody');
-        const chatInput = document.getElementById('chatInput');
-        const chatSend = document.getElementById('chatSend');
+        /* ============================================================
+           CHAT
+           ============================================================ */
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const chatClose = document.getElementById('chatClose');
+            const chatBody = document.getElementById('chatBody');
+            const chatInput = document.getElementById('chatInput');
+            const chatSend = document.getElementById('chatSend');
 
-        let conversationHistory = [];
-        let lastTopic = null;
+            let conversationHistory = [];
+            let lastTopic = null;
 
-        const knowledge = {
-            servicios: ['visitas a terreno', 'asesorías', 'procedimientos y protocolos', 'soporte telefónico y chat', 'respaldos incluidos', 'mantenimiento preventivo'],
-            protocolos: ['seguridad', 'continuidad', 'documentación', 'cumplimiento'],
-            soporte: ['teléfono', 'chat en vivo', 'respaldos automáticos', 'restauración ágil'],
-            contacto: { telefono: '+56 9 7665 4966', email: 's.carmonawright@gmail.com', whatsapp: '+56 9 7665 4966', direccion: 'Pasaje Matías 1167, Maipú, R.Metropolitana' },
-            horario: { lunes_viernes: '10:00 – 20:00', sabado: '10:00 – 18:00', domingo: 'Cerrado' },
-            importancia: { empresa: 'Reducir downtime, proteger datos, automatizar procesos, escalar operaciones.', hogar: 'Conexiones estables, protección contra amenazas, respaldo de archivos, optimización de equipos.' },
-            precios: {
-                'Diagnóstico': 'Desde $15.000 hasta $25.000 (Taller)',
-                'Formato': 'Desde $25.000 hasta $35.000 (Taller/Remoto)',
-                'Formato + Respaldo': 'Desde $35.000 hasta $50.000 (Taller)',
-                'Respaldo de datos': 'Desde $15.000 hasta $25.000 (Presencial)',
-                'Asesorías informáticas completas': 'Desde $120.000 (Presencial/Remoto)',
-                'Impresoras': 'Desde $15.000 hasta $30.000 (Presencial)',
-                'Limpieza / Mantención': 'Desde $20.000 hasta $35.000 (Taller)',
-                'Instalación Software': 'Desde $15.000 hasta $25.000 (Remoto)'
-            },
-            pagos: ['WebPay', 'Transferencia bancaria', 'Efectivo', 'Mercado Pago', 'PayPal'],
-            calidad: 'Nuestros procesos se basan en ISO 9001 (Calidad), tenemos un compromiso ambiental basado en ISO 14001, y cumplimos estrictamente con la Ley 21.719 de Protección de Datos Personales en Chile.'
-        };
+            const knowledge = {
+                servicios: ['visitas a terreno', 'asesorías', 'procedimientos y protocolos', 'soporte telefónico y chat', 'respaldos incluidos', 'mantenimiento preventivo'],
+                protocolos: ['seguridad', 'continuidad', 'documentación', 'cumplimiento'],
+                soporte: ['teléfono', 'chat en vivo', 'respaldos automáticos', 'restauración ágil'],
+                contacto: { telefono: '+56 9 7665 4966', email: 's.carmonawright@gmail.com', whatsapp: '+56 9 7665 4966', direccion: 'Pasaje Matías 1167, Maipú, R.Metropolitana' },
+                horario: { lunes_viernes: '10:00 – 20:00', sabado: '10:00 – 18:00', domingo: 'Cerrado' },
+                importancia: { empresa: 'Reducir downtime, proteger datos, automatizar procesos, escalar operaciones.', hogar: 'Conexiones estables, protección contra amenazas, respaldo de archivos, optimización de equipos.' },
+                precios: {
+                    'Diagnóstico': 'Desde $15.000 hasta $25.000 (Taller)',
+                    'Formato': 'Desde $25.000 hasta $35.000 (Taller/Remoto)',
+                    'Formato + Respaldo': 'Desde $35.000 hasta $50.000 (Taller)',
+                    'Respaldo de datos': 'Desde $15.000 hasta $25.000 (Presencial)',
+                    'Asesorías informáticas completas': 'Desde $120.000 (Presencial/Remoto)',
+                    'Impresoras': 'Desde $15.000 hasta $30.000 (Presencial)',
+                    'Limpieza / Mantención': 'Desde $20.000 hasta $35.000 (Taller)',
+                    'Instalación Software': 'Desde $15.000 hasta $25.000 (Remoto)'
+                },
+                pagos: ['WebPay', 'Transferencia bancaria', 'Efectivo', 'Mercado Pago', 'PayPal'],
+                calidad: 'Nuestros procesos se basan en ISO 9001 (Calidad), tenemos un compromiso ambiental basado en ISO 14001, y cumplimos estrictamente con la Ley 21.719 de Protección de Datos Personales en Chile.'
+            };
 
-        function getBotResponse(userMessage) {
-            const msg = userMessage.toLowerCase().trim();
-            conversationHistory.push({ role: 'user', content: msg });
-            if (conversationHistory.length > 10) conversationHistory.shift();
+            function getBotResponse(userMessage) {
+                const msg = userMessage.toLowerCase().trim();
+                conversationHistory.push({ role: 'user', content: msg });
+                if (conversationHistory.length > 10) conversationHistory.shift();
 
-            let topic = null;
-            if (msg.includes('servicio') || msg.includes('hacen') || msg.includes('ofrecen')) topic = 'servicios';
-            else if (msg.includes('protocolo') || msg.includes('procedimiento') || msg.includes('seguridad') || msg.includes('política')) topic = 'protocolos';
-            else if (msg.includes('soporte') || msg.includes('teléfono') || msg.includes('chat') || msg.includes('respaldos') || msg.includes('respaldo')) topic = 'soporte';
-            else if (msg.includes('contacto') || msg.includes('teléfono') || msg.includes('email') || msg.includes('dirección') || msg.includes('ubicación')) topic = 'contacto';
-            else if (msg.includes('horario') || msg.includes('abren') || msg.includes('atencion')) topic = 'horario';
-            else if (msg.includes('empresa') || msg.includes('hogar') || msg.includes('importancia') || msg.includes('por qué')) topic = 'importancia';
-            else if (msg.includes('precio') || msg.includes('costo') || msg.includes('tarifa') || msg.includes('cuánto') || msg.includes('valor')) topic = 'precios';
-            else if (msg.includes('pago') || msg.includes('pagar') || msg.includes('webpay') || msg.includes('transferencia') || msg.includes('efectivo') || msg.includes('mercadopago') || msg.includes('paypal')) topic = 'pagos';
-            else if (msg.includes('calidad') || msg.includes('iso') || msg.includes('ley') || msg.includes('21.719') || msg.includes('ambiental')) topic = 'calidad';
+                let topic = null;
+                if (msg.includes('servicio') || msg.includes('hacen') || msg.includes('ofrecen')) topic = 'servicios';
+                else if (msg.includes('protocolo') || msg.includes('procedimiento') || msg.includes('seguridad') || msg.includes('política')) topic = 'protocolos';
+                else if (msg.includes('soporte') || msg.includes('teléfono') || msg.includes('chat') || msg.includes('respaldos') || msg.includes('respaldo')) topic = 'soporte';
+                else if (msg.includes('contacto') || msg.includes('teléfono') || msg.includes('email') || msg.includes('dirección') || msg.includes('ubicación')) topic = 'contacto';
+                else if (msg.includes('horario') || msg.includes('abren') || msg.includes('atencion')) topic = 'horario';
+                else if (msg.includes('empresa') || msg.includes('hogar') || msg.includes('importancia') || msg.includes('por qué')) topic = 'importancia';
+                else if (msg.includes('precio') || msg.includes('costo') || msg.includes('tarifa') || msg.includes('cuánto') || msg.includes('valor')) topic = 'precios';
+                else if (msg.includes('pago') || msg.includes('pagar') || msg.includes('webpay') || msg.includes('transferencia') || msg.includes('efectivo') || msg.includes('mercadopago') || msg.includes('paypal')) topic = 'pagos';
+                else if (msg.includes('calidad') || msg.includes('iso') || msg.includes('ley') || msg.includes('21.719') || msg.includes('ambiental')) topic = 'calidad';
 
-            if (!topic && lastTopic) topic = lastTopic;
-            if (topic) lastTopic = topic;
+                if (!topic && lastTopic) topic = lastTopic;
+                if (topic) lastTopic = topic;
 
-            let response = '';
-
-            switch (topic) {
-                case 'servicios':
-                    response = `Ofrecemos: ${knowledge.servicios.join(', ')}. ¿Te gustaría que te detalle alguno en particular?`;
-                    break;
-                case 'protocolos':
-                    response = `Nuestros protocolos incluyen: ${knowledge.protocolos.join(', ')}. Documentamos procesos, políticas de acceso, planes de contingencia y auditorías.`;
-                    break;
-                case 'soporte':
-                    response = `Contamos con: ${knowledge.soporte.join(', ')}. Atención telefónica y chat en vivo, respaldos automáticos y restauración ágil.`;
-                    break;
-                case 'contacto':
-                    response = `Teléfono: ${knowledge.contacto.telefono}, Email: ${knowledge.contacto.email}, WhatsApp: ${knowledge.contacto.whatsapp}, Dirección: ${knowledge.contacto.direccion}.`;
-                    break;
-                case 'horario':
-                    response = `Horario: Lunes a Viernes ${knowledge.horario.lunes_viernes}, Sábados ${knowledge.horario.sabado}, Domingos ${knowledge.horario.domingo}.`;
-                    break;
-                case 'importancia':
-                    response = `En empresas: ${knowledge.importancia.empresa} En hogares: ${knowledge.importancia.hogar}. ¿Quieres que profundice en alguno?`;
-                    break;
-                case 'precios': {
-                    let servicioEncontrado = null;
-                    for (const [servicio, precio] of Object.entries(knowledge.precios)) {
-                        if (msg.includes(servicio.toLowerCase())) {
-                            servicioEncontrado = servicio;
-                            break;
+                let response = '';
+                switch (topic) {
+                    case 'servicios':
+                        response = `Ofrecemos: ${knowledge.servicios.join(', ')}. ¿Te gustaría que te detalle alguno en particular?`;
+                        break;
+                    case 'protocolos':
+                        response = `Nuestros protocolos incluyen: ${knowledge.protocolos.join(', ')}. Documentamos procesos, políticas de acceso, planes de contingencia y auditorías.`;
+                        break;
+                    case 'soporte':
+                        response = `Contamos con: ${knowledge.soporte.join(', ')}. Atención telefónica y chat en vivo, respaldos automáticos y restauración ágil.`;
+                        break;
+                    case 'contacto':
+                        response = `Teléfono: ${knowledge.contacto.telefono}, Email: ${knowledge.contacto.email}, WhatsApp: ${knowledge.contacto.whatsapp}, Dirección: ${knowledge.contacto.direccion}.`;
+                        break;
+                    case 'horario':
+                        response = `Horario: Lunes a Viernes ${knowledge.horario.lunes_viernes}, Sábados ${knowledge.horario.sabado}, Domingos ${knowledge.horario.domingo}.`;
+                        break;
+                    case 'importancia':
+                        response = `En empresas: ${knowledge.importancia.empresa} En hogares: ${knowledge.importancia.hogar}. ¿Quieres que profundice en alguno?`;
+                        break;
+                    case 'precios': {
+                        let servicioEncontrado = null;
+                        for (const [servicio] of Object.entries(knowledge.precios)) {
+                            if (msg.includes(servicio.toLowerCase())) {
+                                servicioEncontrado = servicio;
+                                break;
+                            }
                         }
+                        if (servicioEncontrado) {
+                            response = `El precio de "${servicioEncontrado}" es: ${knowledge.precios[servicioEncontrado]}.`;
+                        } else {
+                            const lista = Object.entries(knowledge.precios).map(([s, p]) => `• ${s}: ${p}`).join('\n');
+                            response = `Aquí tienes todos nuestros precios:\n${lista}\n¿Te interesa alguno en particular?`;
+                        }
+                        break;
                     }
-                    if (servicioEncontrado) {
-                        response = `El precio de "${servicioEncontrado}" es: ${knowledge.precios[servicioEncontrado]}.`;
-                    } else {
-                        const lista = Object.entries(knowledge.precios)
-                            .map(([s, p]) => `• ${s}: ${p}`)
-                            .join('\n');
-                        response = `Aquí tienes todos nuestros precios:\n${lista}\n¿Te interesa alguno en particular?`;
-                    }
-                    break;
+                    case 'pagos':
+                        response = `Aceptamos: ${knowledge.pagos.join(', ')}. Puedes ver más detalles en la sección de pagos o preguntarme por uno en específico.`;
+                        break;
+                    case 'calidad':
+                        response = knowledge.calidad;
+                        break;
+                    default:
+                        response = `Puedo ayudarte con información sobre servicios (${knowledge.servicios.join(', ')}), protocolos, soporte, contacto, horarios, precios, medios de pago, estándares de calidad o la importancia de la TI. ¿Qué deseas saber?`;
+                        break;
                 }
-                case 'pagos':
-                    response = `Aceptamos: ${knowledge.pagos.join(', ')}. Puedes ver más detalles en la sección de pagos o preguntarme por uno en específico.`;
-                    break;
-                case 'calidad':
-                    response = knowledge.calidad;
-                    break;
-                default:
-                    response = `Puedo ayudarte con información sobre servicios (${knowledge.servicios.join(', ')}), protocolos, soporte, contacto, horarios, precios, medios de pago, estándares de calidad o la importancia de la TI. ¿Qué deseas saber?`;
-                    break;
+
+                if (msg.includes('hola') || msg.includes('buenas') || msg.includes('saludos')) response = '👋 ¡Hola! ' + response;
+                else if (msg.includes('gracias') || msg.includes('graci')) response = '😊 ¡De nada! ' + response;
+                else if (msg.includes('chao') || msg.includes('adios') || msg.includes('bye')) response = '👋 ¡Chao! Si necesitas algo más, aquí estoy.';
+
+                conversationHistory.push({ role: 'bot', content: response });
+                return response;
             }
 
-            if (msg.includes('hola') || msg.includes('buenas') || msg.includes('saludos')) {
-                response = '👋 ¡Hola! ' + response;
-            } else if (msg.includes('gracias') || msg.includes('graci')) {
-                response = '😊 ¡De nada! ' + response;
-            } else if (msg.includes('chao') || msg.includes('adios') || msg.includes('bye')) {
-                response = '👋 ¡Chao! Si necesitas algo más, aquí estoy.';
+            function addMessage(text, isUser) {
+                const div = document.createElement('div');
+                div.className = 'msg ' + (isUser ? 'user' : 'bot');
+                div.style.whiteSpace = 'pre-wrap';
+                div.textContent = text;
+                chatBody.appendChild(div);
+                chatBody.scrollTop = chatBody.scrollHeight;
             }
 
-            conversationHistory.push({ role: 'bot', content: response });
-            return response;
-        }
+            function showTyping() {
+                const div = document.createElement('div');
+                div.className = 'typing';
+                div.id = 'typingIndicator';
+                div.innerHTML = 'CW Tech está escribiendo<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>';
+                chatBody.appendChild(div);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
 
-        function addMessage(text, isUser) {
-            const div = document.createElement('div');
-            div.className = 'msg ' + (isUser ? 'user' : 'bot');
-            div.style.whiteSpace = 'pre-wrap';
-            div.textContent = text;
-            chatBody.appendChild(div);
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
+            function removeTyping() {
+                const el = document.getElementById('typingIndicator');
+                if (el) el.remove();
+            }
 
-        function showTyping() {
-            const div = document.createElement('div');
-            div.className = 'typing';
-            div.id = 'typingIndicator';
-            div.innerHTML = 'Anjeig está escribiendo<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>';
-            chatBody.appendChild(div);
-            chatBody.scrollTop = chatBody.scrollHeight;
-        }
+            function handleUserMessage() {
+                const text = chatInput.value.trim();
+                if (!text) return;
+                addMessage(text, true);
+                chatInput.value = '';
+                showTyping();
+                setTimeout(() => {
+                    removeTyping();
+                    const reply = getBotResponse(text);
+                    addMessage(reply, false);
+                }, 400 + Math.random() * 600);
+            }
 
-        function removeTyping() {
-            const el = document.getElementById('typingIndicator');
-            if (el) el.remove();
-        }
+            chatToggle.addEventListener('click', () => chatWindow.classList.toggle('open'));
+            chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
 
-        function handleUserMessage() {
-            const text = chatInput.value.trim();
-            if (!text) return;
-
-            addMessage(text, true);
-            chatInput.value = '';
-            showTyping();
-
-            setTimeout(() => {
-                removeTyping();
-                const reply = getBotResponse(text);
-                addMessage(reply, false);
-            }, 400 + Math.random() * 600);
-        }
-
-        chatToggle.addEventListener('click', () => {
-            chatWindow.classList.toggle('open');
-        });
-
-        chatClose.addEventListener('click', () => {
-            chatWindow.classList.remove('open');
-        });
-
-        document.addEventListener('click', (e) => {
-            if (chatWindow.classList.contains('open')) {
-                const isClickInside = chatWindow.contains(e.target) || chatToggle.contains(e.target);
-                if (!isClickInside) {
-                    chatWindow.classList.remove('open');
+            document.addEventListener('click', (e) => {
+                if (chatWindow.classList.contains('open')) {
+                    const isClickInside = chatWindow.contains(e.target) || chatToggle.contains(e.target);
+                    if (!isClickInside) chatWindow.classList.remove('open');
                 }
-            }
+            });
+
+            chatSend.addEventListener('click', handleUserMessage);
+            chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleUserMessage();
+                }
+            });
         });
 
-        chatSend.addEventListener('click', handleUserMessage);
-        chatInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                handleUserMessage();
-            }
-        });
-
-        console.log('🤖 Asistente Anjeig con precios, pagos y normativas.');
-
-        (function () {
+        /* ============================================================
+           CANVAS DE FONDO ADAPTATIVO AL TEMA
+           ============================================================ */
+        (function canvasBackground() {
             const canvas = document.getElementById('bgCanvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let w, h, nodes = [], bits = [];
             const mouse = { x: null, y: null };
+            let palette = {};
+
+            function getPalette() {
+                const styles = getComputedStyle(document.documentElement);
+                return {
+                    bit: styles.getPropertyValue('--canvas-bit').trim() || 'rgba(66,165,245,0.10)',
+                    node: styles.getPropertyValue('--canvas-node').trim() || 'rgba(66,165,245,0.7)',
+                    line: styles.getPropertyValue('--canvas-line').trim() || 'rgba(124,77,255,0.25)',
+                    mouse: styles.getPropertyValue('--canvas-mouse').trim() || 'rgba(66,165,245,0.5)'
+                };
+            }
+
+            window.redrawCanvasTheme = function () {
+                palette = getPalette();
+            };
 
             function resize() {
                 w = canvas.width = window.innerWidth;
@@ -2265,14 +2428,39 @@
 
             window.addEventListener('resize', resize);
             window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('touchmove', e => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, { passive: true });
+            window.addEventListener('touchmove', e => {
+                if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+            }, { passive: true });
             window.addEventListener('mouseleave', () => { mouse.x = mouse.y = null; });
+
+            function parseColor(str) {
+                if (str.startsWith('rgb')) {
+                    const nums = str.replace(/[^0-9.,]/g, '').split(',').map(Number);
+                    return { r: nums[0], g: nums[1], b: nums[2], a: nums[3] !== undefined ? nums[3] : 1 };
+                }
+                if (str.startsWith('#')) {
+                    let hex = str.slice(1);
+                    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+                    return {
+                        r: parseInt(hex.slice(0, 2), 16),
+                        g: parseInt(hex.slice(2, 4), 16),
+                        b: parseInt(hex.slice(4, 6), 16),
+                        a: 1
+                    };
+                }
+                return { r: 66, g: 165, b: 245, a: 0.5 };
+            }
 
             function draw() {
                 ctx.clearRect(0, 0, w, h);
+                const bitColor = parseColor(palette.bit || 'rgba(66,165,245,0.10)');
+                const nodeColor = parseColor(palette.node || 'rgba(66,165,245,0.7)');
+                const lineColor = parseColor(palette.line || 'rgba(124,77,255,0.25)');
+                const mouseColor = parseColor(palette.mouse || 'rgba(66,165,245,0.5)');
+
                 ctx.font = '14px monospace';
                 bits.forEach(b => {
-                    ctx.fillStyle = 'rgba(66,165,245,0.10)';
+                    ctx.fillStyle = `rgba(${bitColor.r},${bitColor.g},${bitColor.b},${bitColor.a})`;
                     ctx.fillText(b.char, b.x, b.y);
                     b.y += b.speed;
                     if (Math.random() > 0.98) b.char = Math.random() > 0.5 ? '1' : '0';
@@ -2284,16 +2472,18 @@
                     a.x += a.vx; a.y += a.vy;
                     if (a.x < 0 || a.x > w) a.vx *= -1;
                     if (a.y < 0 || a.y > h) a.vy *= -1;
+
                     ctx.beginPath();
                     ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(66,165,245,0.7)';
+                    ctx.fillStyle = `rgba(${nodeColor.r},${nodeColor.g},${nodeColor.b},${nodeColor.a})`;
                     ctx.fill();
 
                     for (let j = i + 1; j < nodes.length; j++) {
                         const b = nodes[j];
                         const d = Math.hypot(a.x - b.x, a.y - b.y);
                         if (d < 140) {
-                            ctx.strokeStyle = `rgba(124,77,255,${0.25 * (1 - d / 140)})`;
+                            const alpha = 0.25 * (1 - d / 140);
+                            ctx.strokeStyle = `rgba(${lineColor.r},${lineColor.g},${lineColor.b},${alpha * (lineColor.a || 1)})`;
                             ctx.lineWidth = 1;
                             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                         }
@@ -2301,7 +2491,8 @@
                     if (mouse.x !== null) {
                         const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
                         if (dm < 180) {
-                            ctx.strokeStyle = `rgba(66,165,245,${0.5 * (1 - dm / 180)})`;
+                            const alpha = 0.5 * (1 - dm / 180);
+                            ctx.strokeStyle = `rgba(${mouseColor.r},${mouseColor.g},${mouseColor.b},${alpha * (mouseColor.a || 1)})`;
                             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
                         }
                     }
@@ -2309,9 +2500,10 @@
                 requestAnimationFrame(draw);
             }
 
+            palette = getPalette();
             resize();
             draw();
         })();
     </script>
 </body>
-</html>
+</html> 
