@@ -16,9 +16,6 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
 
     <style>
-        /* ============================================================
-           VARIABLES DE TEMA (DARK por defecto / LIGHT)
-           ============================================================ */
         :root,
         html[data-theme="dark"] {
             color-scheme: dark;
@@ -141,7 +138,6 @@
             #bgCanvas { display: none; }
         }
 
-        /* ===== SPLASH ===== */
         #splash {
             position: fixed;
             top: 0;
@@ -206,7 +202,6 @@
             to { opacity: 1; }
         }
 
-        /* ===== NAVBAR ===== */
         .navbar {
             position: fixed;
             top: 0;
@@ -216,7 +211,7 @@
             background: var(--bg-navbar);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
-            padding: 10px 0;  /* reducido para que el logo más grande no agrande la navbar */
+            padding: 8px 0; 
             box-shadow: var(--shadow-navbar);
             transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
@@ -236,7 +231,6 @@
             flex-wrap: wrap;
         }
 
-        /* ===== LOGO PNG TRANSPARENTE ADAPTATIVO (AMPLIADO) ===== */
         .logo {
             display: flex;
             align-items: center;
@@ -266,16 +260,15 @@
         }
 
         .logo-img {
-            height: 62px;          /* ampliado: antes 44px */
+            height: 80px;          
             width: auto;
-            max-width: 280px;      /* ampliado: antes 220px */
+            max-width: 340px;      
             display: block;
             object-fit: contain;
             border-radius: 6px;
             transition: filter 0.4s ease, transform 0.3s ease;
         }
 
-        /* MODO NOCTURNO: PNG claro + halo azul/cian */
         html[data-theme="dark"] .logo-img {
             filter:
                 drop-shadow(0 0 2px rgba(66, 165, 245, 0.9))
@@ -294,7 +287,6 @@
             box-shadow: 0 0 22px 2px rgba(66, 165, 245, 0.18);
         }
 
-        /* MODO DIURNO: PNG convertido a negro para verse sobre claro */
         html[data-theme="light"] .logo-img {
             filter:
                 brightness(0)
@@ -313,7 +305,6 @@
             box-shadow: 0 0 18px 2px rgba(25, 118, 210, 0.10);
         }
 
-        /* ===== BOTÓN TOGGLE TEMA ===== */
         .theme-toggle {
             display: inline-flex;
             align-items: center;
@@ -360,7 +351,6 @@
             .theme-toggle { width: 42px; padding: 0; }
         }
 
-        /* ===== NAV LINKS ===== */
         .nav-links {
             display: flex;
             align-items: center;
@@ -398,9 +388,8 @@
             color: #fff !important;
         }
 
-        /* ===== HERO ===== */
         .hero {
-            padding: 160px 0 60px; /* ajustado por navbar más compacta */
+            padding: 190px 0 60px; 
             background:
                 radial-gradient(ellipse at 20% 30%, var(--accent-soft) 0%, transparent 60%),
                 radial-gradient(ellipse at 80% 70%, rgba(124, 77, 255, 0.06) 0%, transparent 50%),
@@ -628,7 +617,6 @@
             50% { opacity: 1; transform: scale(1.2); }
         }
 
-        /* ===== SECTION BASE ===== */
         .section {
             padding: 70px 0;
             border-bottom: 1px solid var(--border-soft);
@@ -734,7 +722,6 @@
             border: 1px solid var(--border);
         }
 
-        /* ===== PRICING ===== */
         .pricing-wrap {
             overflow-x: auto;
             margin-top: 32px;
@@ -787,7 +774,6 @@
             background: var(--accent-soft);
         }
 
-        /* ===== PAYMENT ===== */
         .payment-methods-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -857,7 +843,6 @@
             box-shadow: 0 0 30px var(--accent-soft);
         }
 
-        /* ===== MODALES ===== */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -967,7 +952,6 @@
             color: var(--text-soft);
         }
 
-        /* ===== PROTOCOLOS ===== */
         .protocol-block {
             background: var(--bg-card);
             border-radius: 24px;
@@ -1043,7 +1027,6 @@
             color: var(--text-soft);
         }
 
-        /* ===== SOPORTE ===== */
         .support-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -1084,7 +1067,6 @@
             color: var(--text-soft);
         }
 
-        /* ===== CALIDAD ===== */
         .compliance-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1171,7 +1153,6 @@
             letter-spacing: 1px;
         }
 
-        /* ===== CONTACTO ===== */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1243,7 +1224,6 @@
             color: var(--text-soft);
         }
 
-        /* ===== CHAT ===== */
         .chat-btn {
             position: fixed;
             bottom: 28px;
@@ -1497,7 +1477,6 @@
             .mail-options-grid { grid-template-columns: 1fr; }
         }
 
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 992px) {
             .hero-grid { grid-template-columns: 1fr; gap: 40px; }
             .hero h1 { font-size: 2.6rem; }
@@ -1508,14 +1487,14 @@
             .section-title { font-size: 2rem; }
             .protocol-block { grid-template-columns: 1fr; }
             .compliance-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-            .logo-img { height: 52px; max-width: 240px; } /* ampliado */
+            .logo-img { height: 68px; max-width: 290px; } 
         }
 
         @media (max-width: 768px) {
             .navbar .container { flex-direction: column; gap: 12px; }
             .navbar-right { width: 100%; justify-content: center; }
             .nav-links { flex-wrap: wrap; justify-content: center; gap: 14px 18px; font-size: 0.85rem; }
-            .hero { padding: 190px 0 50px; }
+            .hero { padding: 220px 0 50px; }
             .hero h1 { font-size: 2rem; }
             .hero-badges { gap: 10px 14px; }
             dotlottie-wc { width: 250px; height: 250px; }
@@ -1525,7 +1504,7 @@
             .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
             .payment-methods-grid { grid-template-columns: 1fr 1fr; }
             .compliance-grid { grid-template-columns: 1fr; }
-            .logo-img { height: 46px; max-width: 210px; } /* ampliado */
+            .logo-img { height: 58px; max-width: 250px; } 
         }
 
         @media (max-width: 480px) {
@@ -1538,7 +1517,8 @@
             .pricing-table th, .pricing-table td { padding: 12px 14px; }
             .payment-methods-grid { grid-template-columns: 1fr; }
             .modal-content { padding: 28px 20px; }
-            .logo-img { height: 40px; max-width: 180px; } /* ampliado */
+            .logo-img { height: 50px; max-width: 210px; } 
+            .hero { padding: 200px 0 50px; }
         }
     </style>
 </head>
@@ -2116,9 +2096,6 @@
     </div>
 
     <script>
-        /* ============================================================
-           TEMA DÍA / NOCHE
-           ============================================================ */
         (function initTheme() {
             const html = document.documentElement;
             const saved = localStorage.getItem('cwtech-theme');
@@ -2167,9 +2144,6 @@
             });
         });
 
-        /* ============================================================
-           MODALES
-           ============================================================ */
         document.addEventListener('DOMContentLoaded', function () {
             const modal = document.getElementById('paymentModal');
             const openBtn = document.getElementById('openPaymentModal');
@@ -2220,9 +2194,6 @@
             if (mailModal) mailModal.classList.remove('active');
         }
 
-        /* ============================================================
-           CHAT
-           ============================================================ */
         document.addEventListener('DOMContentLoaded', function () {
             const chatToggle = document.getElementById('chatToggle');
             const chatWindow = document.getElementById('chatWindow');
@@ -2384,9 +2355,6 @@
             });
         });
 
-        /* ============================================================
-           CANVAS DE FONDO ADAPTATIVO AL TEMA
-           ============================================================ */
         (function canvasBackground() {
             const canvas = document.getElementById('bgCanvas');
             if (!canvas) return;
